@@ -47,7 +47,8 @@ def transcribe(
     media, model, out_prefix = Path(media), Path(model), Path(out_prefix)
     if shutil.which(binary) is None:
         raise TranscribeError(
-            f"{binary} is not on PATH. Install it with: brew install whisper-cpp"
+            f"{binary} is not on PATH. On macOS: brew install whisper-cpp. On Linux, build "
+            "https://github.com/ggml-org/whisper.cpp and put whisper-cli on PATH."
         )
     if not media.is_file():
         raise TranscribeError(f"no such recording: {media}")
